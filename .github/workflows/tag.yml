@@ -15,7 +15,7 @@ jobs:
       id-token: write # Required for OIDC
 
     steps:
-    - uses: actions/create-github-app-token@v3.3.0
+    - uses: actions/create-github-app-token@v3.5.0
       id: app-token
       with:
         app-id: ${{ secrets.DEPLOY_APP_ID }}
@@ -28,9 +28,9 @@ jobs:
         token: ${{ steps.app-token.outputs.token }}
 
     - name: Use Node.js 25
-      uses: actions/setup-node@v7.1.0
+      uses: actions/setup-node@v7.2.0
       with:
-        node-version: "26.13.1"
+        node-version: "26.15.1"
 
     - name: Get version from tag
       id: version
@@ -40,7 +40,7 @@ jobs:
         echo "Version: $VERSION"
 
     - name: Check build success 🦫
-      uses: tchoupinax/repo-config/shared-actions/steps/node/build@v0.9.6
+      uses: tchoupinax/repo-config/shared-actions/steps/node/build@v0.10.0
       with:
         nodeVersion: "26.12.1"
         workingDirectory: apps/cli
@@ -73,7 +73,7 @@ jobs:
 
     steps:
     - name: Build application 🦫
-      uses: tchoupinax/repo-config/shared-actions/steps/node/build@v0.9.6
+      uses: tchoupinax/repo-config/shared-actions/steps/node/build@v0.10.0
       with:
         nodeVersion: "26.12.1"
         workingDirectory: apps/webapp
